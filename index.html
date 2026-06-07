@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For IRE ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe6ea, #fff0f5);
+      font-family: Arial;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    #name {
+      position: absolute;
+      top: 40px;
+      font-size: 28px;
+      color: #cc0033;
+      font-weight: bold;
+    }
+
+    #btn {
+      padding: 15px 25px;
+      font-size: 18px;
+      background: #cc0033;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .flower {
+      position: absolute;
+      font-size: 42px;
+      animation: floatUp 3s ease forwards;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0) scale(1.2);
+        opacity: 1;
+      }
+    }
+
+    #message {
+      position: absolute;
+      bottom: 90px;
+      font-size: 24px;
+      color: #990022;
+      max-width: 80%;
+      white-space: pre-line;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      background: #990022;
+      margin-left: 5px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="name">For ire ❤️</div>
+
+<button id="btn">Tap me 💌</button>
+
+<div id="message"></div>
+
+<!-- 🎵 MUSIC (local file in GitHub repo) -->
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+  const btn = document.getElementById("btn");
+  const messageBox = document.getElementById("message");
+  const music = document.getElementById("music");
+
+  const text = "i know i cant buy you flowers rn so id know how much you like flowers so i had to send them virtually";
+
+  function typeText(text, i = 0) {
+    if (i < text.length) {
+      messageBox.innerHTML = text.substring(0, i+1) + '<span class="cursor"></span>';
+      setTimeout(() => typeText(text, i + 1), 45);
+    } else {
+      messageBox.innerHTML = text;
+    }
+  }
+
+  btn.onclick = () => {
+    btn.style.display = "none";
+
+    // 🎵 play music
+    music.volume = 0.3;
+    music.play();
+
+    // 🌹 red roses only
+    for (let i = 0; i < 25; i++) {
+      let flower = document.createElement("div");
+      flower.className = "flower";
+      flower.innerHTML = "🌹";
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.animationDuration = (2 + Math.random()*2) + "s";
+      document.body.appendChild(flower);
+    }
+
+    // ✍🏽 typing effect
+    setTimeout(() => {
+      typeText(text);
+    }, 1200);
+  };
+</script>
+
+</body>
+</html>
